@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c2bd9">
+<title>اختبر ذكائك 🏆🧠🏅</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(135deg,#17122d,#3a176b,#741f8d);color:#fff;min-height:100vh}
+button,input,select{font:inherit} .wrap{max-width:850px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.logo{font-weight:800;font-size:20px}.download{background:#fff;color:#32115e;border:0;border-radius:14px;padding:10px 15px;font-weight:800;cursor:pointer}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px;box-shadow:0 15px 45px #0005}
+h1{text-align:center;font-size:34px;margin:12px 0 8px}.sub{text-align:center;color:#eadfff;margin-bottom:24px}
+label{display:block;margin:14px 0 7px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select{width:100%;padding:13px;border:0;border-radius:13px;background:#fff;color:#241332;outline:none}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choices label{margin:0}.choices input{display:none}
+.choices span{display:block;text-align:center;padding:12px 7px;border-radius:13px;background:#ffffff18;border:1px solid #ffffff25;cursor:pointer;font-weight:700}
+.choices input:checked+span{background:#fff;color:#5c1884;border-color:#fff}
+.start{width:100%;margin-top:24px;border:0;border-radius:15px;padding:15px;background:#ffcf33;color:#241100;font-size:20px;font-weight:900;cursor:pointer}
+.hidden{display:none}.progress{display:flex;justify-content:space-between;gap:10px;color:#f0dfff;margin-bottom:12px}
+.q{font-size:25px;line-height:1.5;margin:22px 0}.answers{display:grid;gap:10px}.answer{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:14px;padding:14px;text-align:right;cursor:pointer}.answer:hover{background:#ffffff20}.answer.correct{background:#148a55}.answer.wrong{background:#a52b45}
+.next{width:100%;margin-top:16px;padding:13px;border:0;border-radius:14px;background:#fff;color:#4b1671;font-weight:900;cursor:pointer}.next:disabled{opacity:.45}
+.result{text-align:center}.score{font-size:48px;font-weight:900;margin:15px}.again{border:0;border-radius:14px;padding:13px 22px;background:#ffcf33;font-weight:900;cursor:pointer}
+.note{font-size:13px;color:#dbcaf0;text-align:center;margin-top:14px}
+@media(max-width:650px){.row,.choices{grid-template-columns:1fr}.q{font-size:21px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🎯 مسابقة الأبطال</div>
+    <button class="download" id="downloadBtn">⬇️ تحميل التطبيق</button>
+  </div>
+
+  <section id="register" class="card">
+    <h1>🏆🧠 اختبر ذكائك 🏅</h1>
+    <div class="sub">سجّل اسمك الأول واسم العائلة ثم كمل يا بطل 💪</div>
+    <div class="row">
+      <div><label>الاسم</label><input id="firstName" placeholder="اكتب اسمك"></div>
+      <div><label>اسم العائلة</label><input id="lastName" placeholder="اكتب اسم العائلة"></div>
+    </div>
+    <button class="start" id="continueBtn">كمل يا بطل الأبطال 😎🏆🏅</button>
+  </section>
+
+  <section id="setup" class="card hidden">
+    <h1>🏆🧠 اختبر ذكائك 🏅</h1>
+    <div class="sub" id="welcome"></div>
+
+    <label>مستوى الصعوبة</label>
+    <div class="choices">
+      <label><input type="radio" name="difficulty" value="easy" checked><span>🟢 سهل</span></label>
+      <label><input type="radio" name="difficulty" value="medium"><span>🟡 متوسط</span></label>
+      <label><input type="radio" name="difficulty" value="hard"><span>🔴 صعب</span></label>
+    </div>
+
+    <label>نوع الأسئلة</label>
+    <div class="choices">
+      <label><input type="radio" name="category" value="football" checked><span>⚽ كرة قدم</span></label>
+      <label><input type="radio" name="category" value="iq"><span>🧠 ذكاء</span></label>
+      <label><input type="radio" name="category" value="world"><span>🌍 حول العالم</span></label>
+      <label><input type="radio" name="category" value="all"><span>🎲 الكل</span></label>
+    </div>
+
+    <label>عدد الأسئلة</label>
+    <div class="choices">
+      <label><input type="radio" name="count" value="20" checked><span>20 سؤال</span></label>
+      <label><input type="radio" name="count" value="25"><span>25 سؤال</span></label>
+      <label><input type="radio" name="count" value="50"><span>50 سؤال</span></label>
+    </div>
+    <button class="start" id="startBtn">ابدأ يا بطل 🏆</button>
+    <div class="note">الأسئلة يتم خلطها عشوائيًا كل مرة، لذلك ستتغير الأسئلة في كل جولة.</div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="progress"><span id="player"></span><span id="counter"></span></div>
+    <div class="progress"><span id="categoryText"></span><span id="difficultyText"></span></div>
+    <div class="q" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <button class="next" id="nextBtn" disabled>السؤال التالي ➜</button>
+  </section>
+
+  <section id="result" class="card hidden result">
+    <h1>🎉 برافو يا بطل!</h1>
+    <div id="resultName"></div>
+    <div class="score" id="score"></div>
+    <div id="resultText"></div>
+    <button class="again" id="againBtn">جولة جديدة 🔄</button>
+  </section>
+</div>
+
+<script>
+const questions=[
+["football","easy","من هو اللاعب المعروف بلقب البرغوث؟",["ليونيل ميسي","محمد صلاح","هالاند","رونالدو"],0],
+["football","easy","كم لاعبًا يبدأ به فريق كرة القدم المباراة داخل الملعب؟",["9","10","11","12"],2],
+["football","easy","ما لون بطاقة الطرد؟",["أخضر","أحمر","أزرق","أصفر"],1],
+["football","easy","كم دقيقة زمن المباراة الأساسي؟",["60","80","90","100"],2],
+["football","easy","من أي دولة محمد صلاح؟",["مصر","المغرب","الجزائر","تونس"],0],
+["football","easy","ما النادي الذي اشتهر فيه ميسي لفترة طويلة؟",["برشلونة","ليفربول","بايرن","تشيلسي"],0],
+["football","easy","كم شوطًا في المباراة؟",["1","2","3","4"],1],
+["football","easy","ما اسم البطولة العالمية للمنتخبات؟",["كأس العالم","دوري الأبطال","الدوري الأوروبي","كأس السوبر"],0],
+["football","easy","من الحارس المصري الشهير مع الأهلي والمنتخب؟",["محمد الشناوي","محمد صلاح","تريزيجيه","مرموش"],0],
+["football","easy","ما النادي المرتبط بكريستيانو رونالدو في بدايات شهرته العالمية؟",["مانشستر يونايتد","الأهلي","روما","أرسنال"],0],
+["football","medium","أي منتخب فاز بكأس العالم 2022؟",["الأرجنتين","فرنسا","البرازيل","ألمانيا"],0],
+["football","medium","من صاحب الرقم 10 الشهير مع الأرجنتين وميسي؟",["ميسي","أغويرو","دي ماريا","باتيستوتا"],0],
+["football","medium","ما النادي الإنجليزي الذي لعب له محمد صلاح؟",["ليفربول","مانشستر سيتي","أرسنال","توتنهام"],0],
+["football","medium","كم نقطة يحصل عليها الفريق عند الفوز في الدوري عادة؟",["1","2","3","4"],2],
+["football","medium","ما اسم البطولة الأوروبية للأندية الأقوى؟",["دوري أبطال أوروبا","كأس الأمم","الدوري المصري","كأس العالم"],0],
+["football","medium","من فاز بالكرة الذهبية عدة مرات واشتهر بالرقم 7؟",["رونالدو","مودريتش","بوفون","إنييستا"],0],
+["football","medium","ما مركز اللاعب الذي يمنع دخول الكرة للمرمى؟",["مهاجم","حارس مرمى","جناح","مدافع فقط"],1],
+["football","medium","ما المنتخب المعروف بلقب السامبا؟",["البرازيل","إسبانيا","إيطاليا","إنجلترا"],0],
+["football","medium","كم حكمًا مساعدًا على الخط يوجد عادة في المباراة؟",["1","2","3","4"],1],
+["football","medium","أي لاعب مصري اشتهر بلقب الفهد؟",["عمرو زكي","محمد صلاح","أحمد حسن","حسام حسن"],0],
+["football","hard","من صاحب الرقم القياسي التاريخي الشهير في أهداف كأس العالم للمنتخبات؟",["ميروسلاف كلوزه","بيليه","رونالدو نازاريو","ميسي"],0],
+["football","hard","أي نادٍ فاز بأكبر عدد تاريخيًا من دوري أبطال أوروبا حتى 2024؟",["ريال مدريد","برشلونة","ميلان","ليفربول"],0],
+["football","hard","من المنتخب الذي فاز بكأس العالم 2010؟",["إسبانيا","هولندا","ألمانيا","إيطاليا"],0],
+["football","hard","من اللاعب الذي سجل هدف يد الله الشهير؟",["مارادونا","بيليه","كرويف","زيدان"],0],
+["football","hard","في أي مركز لعب زين الدين زيدان؟",["وسط هجومي","حارس","ظهير أيمن","مهاجم صريح"],0],
+["football","hard","ما المنتخب الذي فاز بكأس أمم أفريقيا 2010؟",["مصر","غانا","الكاميرون","نيجيريا"],0],
+["football","hard","من اللاعب الذي سجل هدف نهائي كأس العالم 2010 لإسبانيا؟",["إنييستا","تشافي","توريس","فيا"],0],
+["football","hard","أي فريق يُعرف بلقب الريدز؟",["ليفربول","أرسنال","تشيلسي","يوفنتوس"],0],
+["football","hard","من اللاعب المصري الذي لعب لروما وليفربول؟",["محمد صلاح","حسام غالي","أحمد حسن","ميدو"],0],
+["football","hard","ما اسم الجائزة السنوية لأفضل لاعب في العالم التي تمنحها مجلة فرانس فوتبول؟",["الكرة الذهبية","الحذاء الذهبي","القفاز الذهبي","كأس العالم"],0],
+
+["iq","easy","ما الرقم التالي: 2، 4، 6، 8، ؟",["9","10","11","12"],1],
+["iq","easy","إذا كان لديك 3 تفاحات وأخذت تفاحتين، كم تفاحة معك؟",["1","2","3","5"],1],
+["iq","easy","أي شيء له أسنان ولا يعض؟",["المشط","الكرسي","الكتاب","القلم"],0],
+["iq","easy","ما عكس كلمة طويل؟",["كبير","قصير","سريع","واسع"],1],
+["iq","easy","كم شهرًا في السنة؟",["10","11","12","13"],2],
+["iq","easy","أي رقم أكبر؟",["17","7","12","9"],0],
+["iq","easy","ما الشيء الذي نراه في الليل ويختفي نهارًا؟",["الشمس","القمر","البحر","الكتاب"],1],
+["iq","medium","ما الرقم التالي: 3، 6، 12، 24، ؟",["36","42","48","50"],2],
+["iq","medium","إذا كان 5 أقلام بـ10 جنيهات، فكم سعر القلم؟",["1","2","3","5"],1],
+["iq","medium","شيء كلما أخذت منه كبر، ما هو؟",["الحفرة","الكتاب","الكرة","الشجرة"],0],
+["iq","medium","أب لديه 4 أبناء، لكل ابن أخت واحدة. كم عدد الأبناء والبنات على الأقل؟",["4","5","8","9"],1],
+["iq","medium","ما العدد الذي يكمل: 1، 4، 9، 16، ؟",["20","24","25","36"],2],
+["iq","medium","إذا كانت الساعة 3:00، كم درجة بين العقربين؟",["30","60","90","180"],2],
+["iq","medium","أي كلمة لا تنتمي: تفاحة، موزة، برتقال، كرسي؟",["تفاحة","موزة","برتقال","كرسي"],3],
+["iq","hard","ما الرقم التالي: 2، 3، 5، 8، 13، ؟",["18","20","21","22"],2],
+["iq","hard","إذا كان أمس هو غدًا، فاليوم هو ماذا بالنسبة لليوم الحقيقي؟",["قبل يومين","أمس","اليوم","غدًا"],0],
+["iq","hard","لديك 8 كرات، واحدة أثقل، وميزان كفتين. أقل عدد وزنات لمعرفة الثقيلة؟",["1","2","3","4"],1],
+["iq","hard","ما العدد المفقود: 1، 1، 2، 3، 5، 8، ؟",["11","12","13","15"],2],
+["iq","hard","رجل ينظر لصورة ويقول: ليس لي أخ أو أخت، لكن والد هذا الرجل هو ابن أبي. من في الصورة؟",["ابنه","والده","عمه","جده"],0],
+["iq","hard","إذا كان كل القطط حيوانات وكل الحيوانات تتنفس، فما النتيجة الصحيحة؟",["كل القطط تتنفس","لا قط يتنفس","كل الحيوانات قطط","لا يمكن معرفة ذلك"],0],
+
+["world","easy","ما عاصمة مصر؟",["القاهرة","الإسكندرية","الجيزة","الأقصر"],0],
+["world","easy","ما أكبر قارة؟",["أفريقيا","آسيا","أوروبا","أستراليا"],1],
+["world","easy","ما الكوكب المعروف بالكوكب الأحمر؟",["المريخ","الزهرة","المشتري","عطارد"],0],
+["world","easy","ما اللغة الأكثر ارتباطًا بالبرازيل؟",["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],1],
+["world","easy","ما الحيوان المعروف بسفينة الصحراء؟",["الحصان","الجمل","الفيل","الأسد"],1],
+["world","medium","ما أطول نهر في أفريقيا؟",["النيل","الأمازون","الدانوب","السين"],0],
+["world","medium","ما عاصمة اليابان؟",["طوكيو","بكين","سيول","بانكوك"],0],
+["world","medium","كم عدد قارات العالم وفق التقسيم الشائع؟",["5","6","7","8"],2],
+["world","hard","ما أكبر محيط على الأرض؟",["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],2],
+["world","hard","أي دولة تُعرف بأرض الشمس المشرقة؟",["اليابان","الصين","الهند","كوريا"],0]
+];
+
+let state={name:"",qs:[],i:0,score:0,answered:false};
+
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function selected(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+
+$("continueBtn").onclick=()=>{
+  const f=$("firstName").value.trim(),l=$("lastName").value.trim();
+  if(!f||!l){alert("اكتب الاسم واسم العائلة أولًا 😊");return}
+  state.name=f+" "+l;$("welcome").textContent="أهلًا يا "+state.name+"! اختار إعداداتك وابدأ.";
+  $("register").classList.add("hidden");$("setup").classList.remove("hidden");
+};
+$("startBtn").onclick=()=>{
+  const diff=selected("difficulty"),cat=selected("category"),count=Number(selected("count"));
+  let pool=questions.filter(q=>(cat==="all"||q[0]===cat)&&(q[1]===diff));
+  if(pool.length<count) pool=questions.filter(q=>(cat==="all"||q[0]===cat));
+  state.qs=shuffle(pool).slice(0,Math.min(count,pool.length));
+  state.i=0;state.score=0;state.answered=false;
+  $("setup").classList.add("hidden");$("quiz").classList.remove("hidden");render();
+};
+function render(){
+ const q=state.qs[state.i];state.answered=false;
+ $("player").textContent="👤 "+state.name;$("counter").textContent=(state.i+1)+" / "+state.qs.length;
+ $("categoryText").textContent={football:"⚽ كرة قدم",iq:"🧠 ذكاء",world:"🌍 حول العالم"}[q[0]];
+ $("difficultyText").textContent={easy:"🟢 سهل",medium:"🟡 متوسط",hard:"🔴 صعب"}[q[1]];
+ $("question").textContent=q[2];$("answers").innerHTML="";
+ shuffle(q[3].map((x,idx)=>({x,idx}))).forEach(o=>{
+   const b=document.createElement("button");b.className="answer";b.textContent=o.x;
+   b.onclick=()=>answer(b,o.idx,q[4]);$("answers").appendChild(b);
+ });
+ $("nextBtn").disabled=true;
+}
+function answer(btn,idx,correct){
+ if(state.answered)return;state.answered=true;
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ if(idx===correct){btn.classList.add("correct");state.score++}else{
+   btn.classList.add("wrong");
+   document.querySelectorAll(".answer").forEach(b=>{if(b.textContent===questions.find(q=>q===state.qs[state.i])[3][correct])b.classList.add("correct")});
+ }
+ $("nextBtn").disabled=false;
+}
+$("nextBtn").onclick=()=>{
+ state.i++;
+ if(state.i>=state.qs.length)finish();else render();
+};
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ const total=state.qs.length,p=Math.round(state.score/total*100);
+ $("resultName").textContent="النتيجة الخاصة بـ "+state.name;
+ $("score").textContent=state.score+" / "+total;
+ $("resultText").textContent=p>=90?"🔥 أسطورة! ممتاز جدًا":p>=70?"👏 بطل! نتيجة قوية":"💪 حاول مرة ثانية، والأسئلة هتتغير في الجولة الجديدة!";
+}
+$("againBtn").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden")};
+
+$("downloadBtn").onclick=()=>{
+ const blob=new Blob([document.documentElement.outerHTML],{type:"text/html;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="اختبر-ذكائك.html";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>
